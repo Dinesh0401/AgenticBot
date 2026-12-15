@@ -23,8 +23,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore previous public snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: cloud-state/snapshot.json
+          key: public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-${{ github.run_id }}
+          restore-keys: |
+            public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-
       - name: Run public cloud discovery
         run: node scripts/cloud-run.js
+      - name: Save public research snapshot
+        if: success() && hashFiles('cloud-state/snapshot.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: cloud-state/snapshot.json
+          key: public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-${{ github.run_id }}
       - name: Upload public-safe research report
         if: always()
         uses: actions/upload-artifact@v4
