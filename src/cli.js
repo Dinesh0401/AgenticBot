@@ -4,6 +4,7 @@ const path=require("node:path");
 const {discover}=require("./discovery");
 const {run}=require("./report");
 const {demo}=require("./demo");
+const {markdown}=require("./markdown");
 async function read(file){
  if(!file)throw Error("missing_input");
  const stat=await fs.stat(file);if(!stat.isFile()||stat.size>32*1024*1024)throw Error("invalid_input_size");
@@ -15,6 +16,7 @@ async function save(kind,data){
  const stat=await fs.lstat(dir);if(!stat.isDirectory()||stat.isSymbolicLink())throw Error("unsafe_private_directory");
  const file=path.join(dir,kind+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".json");
  await fs.writeFile(file,JSON.stringify(data,null,2)+"\n",{mode:0o600,flag:"wx"});
+ if(kind==="report")await fs.writeFile(file.replace(/\.json$/,".md"),markdown(data),{mode:0o600,flag:"wx"});
  console.log(JSON.stringify({mode:data.mode,output:path.relative(process.cwd(),file),submitted:0}));
 }
 async function main(){
