@@ -4,7 +4,7 @@ Local-first, dependency-free Node.js 22+ application for discovery, strict scree
 
 ## Cloud research — no local device required
 
-The [Cloud Job Research workflow](https://github.com/Dinesh0401/AgenticBot/actions/workflows/cloud-jobs.yml) is scheduled at 06:00 IST daily and supports manual runs. Uses GitHub-hosted Node.js with no Ollama or paid AI API. It scans five public employer boards and publishes research-only summaries. No personal data or application submissions. See [cloud setup and limitations](docs/cloud.md).
+The [Cloud Job Research workflow](https://github.com/Dinesh0401/AgenticBot/actions/workflows/cloud-jobs.yml) is scheduled at 06:00 IST daily and supports manual runs. Uses GitHub-hosted Node.js with no Ollama or paid AI API. It scans nine configured public employer boards and publishes research-only summaries, explainable relevance scores, cross-run change labels, and a mobile HTML report. See [v0.4 cloud guide](docs/cloud-v4.md). No personal data or application submissions. See [cloud setup and limitations](docs/cloud.md).
 
 ## Quick start
 
