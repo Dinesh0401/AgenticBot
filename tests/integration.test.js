@@ -1,0 +1,15 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {discover}=require("../src/discovery");
+const {markdown}=require("../src/markdown");
+const {run}=require("../src/report");
+const {demo}=require("../src/demo");
+const gh={provider:"greenhouse",board:"demo",permitted:true};
+const lv={provider:"lever",board:"demo",permitted:true};
+const body={jobs:[{id:1,title:"AI Engineer",absolute_url:"https://example.com/job"}]};
+test("GET only, duplicate board skipped, no fabricated count",async()=>{let calls=0;const r=await discover([gh,gh],{fetchImpl:async(url,opts)=>{calls++;assert.equal(opts.method,"GET");assert.equal(opts.redirect,"error");return new Response(JSON.stringify(body))}});assert.equal(calls,1);assert.equal(r.jobs.length,1);assert.equal(r.jobs[0].countEvidence,null);assert.equal(r.coverage[1].reason,"duplicate_source")});
+test("429 failure isolated",async()=>{const r=await discover([lv,gh],{fetchImpl:async url=>url.includes("lever")?new Response("rate limited",{status:429}):new Response(JSON.stringify(body))});assert.equal(r.coverage[0].reason,"http_429");assert.equal(r.jobs.length,1)});
+test("oversized response rejected",async()=>{const r=await discover([gh],{maxBytes:4,fetchImpl:async()=>new Response(JSON.stringify(body))});assert.equal(r.coverage[0].reason,"response_too_large")});
+test("invalid JSON rejected",async()=>{const r=await discover([gh],{fetchImpl:async()=>new Response("not-json")});assert.equal(r.coverage[0].reason,"invalid_json")});
+test("timeout abort",async()=>{const r=await discover([gh],{timeoutMs:10,fetchImpl:async(url,{signal})=>new Promise((resolve,reject)=>signal.addEventListener("abort",()=>reject(Error("aborted")),{once:true}))});assert.equal(r.coverage[0].reason,"timeout")});
+test("markdown separates research and never claims submission",()=>{const s=markdown(run(demo("2026-12-15T18:00:00Z")));assert.ok(s.includes("Research only"));assert.ok(s.includes("No applications submitted"));assert.ok(s.includes("Synthetic example"))});
