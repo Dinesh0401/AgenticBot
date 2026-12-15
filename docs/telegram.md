@@ -1,0 +1,12 @@
+# Free Telegram job notifications
+
+This integration is optional and off until you provide secrets. It sends public research leads, never private resumes, Gmail data, or verified application claims. No local device is required after setup. No paid broadcast option is used.
+
+1. Open https://t.me/BotFather in Telegram. Send /newbot and follow the instructions. Keep its token private.
+2. Open https://github.com/Dinesh0401/AgenticBot/settings/secrets/actions and create repository secret TELEGRAM_BOT_TOKEN with the token. Create TELEGRAM_PAIR_CODE with a random unique string of at least 16 letters/numbers. Do not use a reused password.
+3. Open your own new bot's private chat and send /start, then /pair followed by a space and that random code. Run the Telegram Pairing workflow at https://github.com/Dinesh0401/AgenticBot/actions/workflows/telegram-pair.yml on main. It returns your chat ID privately in Telegram; it does not print IDs, codes or tokens to GitHub logs. Pair within 24 hours of sending the message; use a fresh bot without a webhook. If multiple matching private chats exist, pairing refuses to send.
+4. Add the returned positive chat ID as TELEGRAM_CHAT_ID in GitHub Actions repository secrets. Delete TELEGRAM_PAIR_CODE. Do not commit secrets or paste them into chat. If the token is exposed, revoke it using BotFather.
+5. Run Cloud Job Research manually from https://github.com/Dinesh0401/AgenticBot/actions/workflows/cloud-jobs.yml on main. Confirm receipt of the first digest on your phone. Then the existing 06:00 IST daily schedule will attempt delivery when new/changed research matches appear, source failures occur, or the baseline is missing. Manual runs send current leads, even when unchanged. Code pushes do not send messages.
+6. To disable notifications, remove TELEGRAM_CHAT_ID or TELEGRAM_BOT_TOKEN.
+
+A digest contains up to eight employer links, public research status, source coverage and zero automatic submissions. Telegram rate limits, outages, blocking, stale caches and GitHub delays may affect delivery. Suppression is based on the previous discovery snapshot, not a durable delivery ledger: a failed message may not be retried on the next unchanged run. Check Actions and manually rerun if needed. Real Telegram delivery requires account authorization and has not been verified by the test suite; mocks cover API boundaries. The public repository does not publish private notification settings.
