@@ -7,6 +7,12 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/cloud-jobs.yml'
+      - 'config/cloud-sources.json'
+      - 'scripts/cloud-run.js'
+      - 'src/cloud*.js'
+      - 'src/relevance.js'
+      - 'src/discovery.js'
+      - 'src/policy.js'
 permissions:
   contents: read
 concurrency:
@@ -27,7 +33,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: cloud-state/snapshot.json
-          key: public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-${{ github.run_id }}
+          key: public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-
       - name: Run public cloud discovery
@@ -37,7 +43,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: cloud-state/snapshot.json
-          key: public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-${{ github.run_id }}
+          key: public-research-v4-${{ hashFiles('config/cloud-sources.json', 'src/relevance.js', 'src/cloud.js', 'src/cloud-history.js') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload public-safe research report
         if: always()
         uses: actions/upload-artifact@v4
