@@ -1,6 +1,6 @@
 {
   "name": "agentic-job-bot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Local-first evidence-gated job application assistant",
   "type": "commonjs",
@@ -11,6 +11,10 @@
     "test": "node --test",
     "demo": "node src/cli.js demo",
     "discover": "node src/cli.js discover",
-    "report": "node src/cli.js report"
+    "report": "node src/cli.js report",
+    "cycle": "node src/cli.js cycle",
+    "dashboard": "node src/cli.js dashboard",
+    "record": "node src/cli.js record",
+    "export": "node src/cli.js export"
   }
 }
