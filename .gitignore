@@ -8,3 +8,6 @@ private/
 *.sqlite*
 *.db
 coverage/
+
+cloud-output/
+cloud-state/
