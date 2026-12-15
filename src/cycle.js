@@ -29,6 +29,7 @@ async function cycle(root="private",{fetchImpl=fetch,clock=()=>new Date()}={}){
   report.discoveryCount=intake.jobs.length+imported.jobs.length;
   report.notes=["Public feed presence is not a current open-status or applicant-count verification.","Reviewed batch must be refreshed manually; no automatic submissions."];
   const stamp=report.evaluatedAt.replace(/[:.]/g,"-");
+  atomicWrite(dir,"latest-intake.json",JSON.stringify({mode:"intake_only",observedAt:report.evaluatedAt,sourceCoverage:intake.coverage,jobs:[...research.values()],submitted:0},null,2));
   atomicWrite(dir,"report-"+stamp+".json",JSON.stringify(report,null,2));
   atomicWrite(dir,"report-"+stamp+".md",markdown(report));
   atomicWrite(dir,"latest-report.json",JSON.stringify(report,null,2));
