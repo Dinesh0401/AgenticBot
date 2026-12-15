@@ -1,0 +1,12 @@
+[
+  {
+    "provider": "greenhouse",
+    "board": "replace-with-employer-board",
+    "permitted": false
+  },
+  {
+    "provider": "lever",
+    "board": "replace-with-employer-board",
+    "permitted": false
+  }
+]
