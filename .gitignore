@@ -1,0 +1,10 @@
+node_modules/
+private/
+.env
+.env.*
+!.env.example
+*.pdf
+*.docx
+*.sqlite*
+*.db
+coverage/
