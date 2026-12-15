@@ -52,3 +52,9 @@ jobs:
           path: cloud-output/report.*
           retention-days: 7
           if-no-files-found: ignore
+      - name: Send optional Telegram job notification
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/telegram-notify.js
