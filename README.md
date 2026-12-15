@@ -2,6 +2,10 @@
 
 Local-first, dependency-free Node.js 22+ application for discovery, strict screening, evidence-based resume preparation and private job reports. No paid API required. This is a deterministic agent pipeline, not an autonomous LLM browser or a deployed service.
 
+## Cloud research — no local device required
+
+The [Cloud Job Research workflow](https://github.com/Dinesh0401/AgenticBot/actions/workflows/cloud-jobs.yml) is scheduled at 06:00 IST daily and supports manual runs. Uses GitHub-hosted Node.js with no Ollama or paid AI API. It scans five public employer boards and publishes research-only summaries. No personal data or application submissions. See [cloud setup and limitations](docs/cloud.md).
+
 ## Quick start
 
 ```sh
