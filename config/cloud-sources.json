@@ -28,5 +28,29 @@
     "board": "Wayground",
     "boardUrl": "https://jobs.lever.co/Wayground",
     "permitted": true
+  },
+  {
+    "provider": "greenhouse",
+    "board": "karya",
+    "boardUrl": "https://job-boards.greenhouse.io/karya",
+    "permitted": true
+  },
+  {
+    "provider": "greenhouse",
+    "board": "CommerceIQ",
+    "boardUrl": "https://job-boards.greenhouse.io/CommerceIQ",
+    "permitted": true
+  },
+  {
+    "provider": "greenhouse",
+    "board": "skildai-careers",
+    "boardUrl": "https://job-boards.greenhouse.io/skildai-careers",
+    "permitted": true
+  },
+  {
+    "provider": "greenhouse",
+    "board": "instawork",
+    "boardUrl": "https://job-boards.greenhouse.io/instawork",
+    "permitted": true
   }
 ]
