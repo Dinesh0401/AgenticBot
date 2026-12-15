@@ -1,0 +1,32 @@
+[
+  {
+    "provider": "greenhouse",
+    "board": "earnin",
+    "boardUrl": "https://job-boards.greenhouse.io/earnin",
+    "permitted": true
+  },
+  {
+    "provider": "greenhouse",
+    "board": "enterpret",
+    "boardUrl": "https://job-boards.greenhouse.io/enterpret",
+    "permitted": true
+  },
+  {
+    "provider": "greenhouse",
+    "board": "hackerrank",
+    "boardUrl": "https://job-boards.greenhouse.io/hackerrank",
+    "permitted": true
+  },
+  {
+    "provider": "lever",
+    "board": "drivetrain",
+    "boardUrl": "https://jobs.lever.co/drivetrain",
+    "permitted": true
+  },
+  {
+    "provider": "lever",
+    "board": "Wayground",
+    "boardUrl": "https://jobs.lever.co/Wayground",
+    "permitted": true
+  }
+]
